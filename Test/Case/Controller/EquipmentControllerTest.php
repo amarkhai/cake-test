@@ -12,7 +12,10 @@ class EquipmentControllerTest extends ControllerTestCase {
  * @var array
  */
 	public $fixtures = array(
-		'app.equipment'
+		'app.equipment',
+		'app.user',
+		'app.post',
+		'app.equipment_user'
 	);
 
 /**

@@ -27,7 +27,7 @@ class AppController extends Controller
         'Flash',
         'Auth' => [
             'loginRedirect' => [
-                'controller' => 'posts',
+                'controller' => 'equipment',
                 'action' => 'index',
             ],
             'logoutRedirect' => [

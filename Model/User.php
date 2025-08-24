@@ -78,4 +78,14 @@ class User extends AppModel
         }
         return true;
     }
+
+    public function findPhotographers(): array
+    {
+        return $this->query(
+            sprintf(
+                "SELECT * FROM users AS User WHERE User.role = '%s';",
+                self::ROLE_PHOTOGRAPHER
+            )
+        );
+    }
 }
