@@ -1,0 +1,17 @@
+{
+  "name": "amarkhay/cake-test",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Andrey Markhay",
+      "email": "buk2018irinam@gmail.com"
+    }
+  ],
+  "require": {
+    "cakephp/cakephp": "2.8.*"
+  },
+  "config": {
+    "vendor-dir": "Vendor/"
+  }
+}
