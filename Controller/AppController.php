@@ -31,8 +31,8 @@ class AppController extends Controller
                 'action' => 'index',
             ],
             'logoutRedirect' => [
-                'controller' => 'pages',
-                'action' => 'display',
+                'controller' => 'equipment',
+                'action' => 'index',
                 'home',
             ],
             'authenticate' => [
