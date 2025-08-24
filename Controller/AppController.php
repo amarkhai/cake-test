@@ -18,8 +18,40 @@ App::uses('Controller', 'Controller');
  * Add your application-wide methods in the class below, your controllers
  * will inherit them.
  *
- * @package		app.Controller
- * @link		http://book.cakephp.org/2.0/en/controllers.html#the-app-controller
+ * @package        app.Controller
+ * @link        http://book.cakephp.org/2.0/en/controllers.html#the-app-controller
  */
-class AppController extends Controller {
+class AppController extends Controller
+{
+    public $components = [
+        'Flash',
+        'Auth' => [
+            'loginRedirect' => [
+                'controller' => 'posts',
+                'action' => 'index',
+            ],
+            'logoutRedirect' => [
+                'controller' => 'pages',
+                'action' => 'display',
+                'home',
+            ],
+            'authenticate' => [
+                'Form' => [
+                    'passwordHasher' => 'Blowfish',
+                ],
+            ],
+            'authorize' => ['Controller'],
+        ],
+    ];
+
+    public function isAuthorized($user)
+    {
+        // Admin can access every action
+        if (isset($user['role']) && $user['role'] === 'admin') {
+            return true;
+        }
+
+        // Default deny
+        return false;
+    }
 }

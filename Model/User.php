@@ -1,87 +1,81 @@
 <?php
+
 App::uses('AppModel', 'Model');
+App::uses('BlowfishPasswordHasher', 'Controller/Component/Auth');
+
 /**
  * User Model
  *
- * @property Group $Group
- * @property Equipment $Equipment
+ * @property Post $Post
  */
-class User extends AppModel {
+class User extends AppModel
+{
+    const ROLE_ADMIN = 'admin';
+    const ROLE_PHOTOGRAPHER = 'photographer';
 
-/**
- * Validation rules
- *
- * @var array
- */
-	public $validate = array(
-		'username' => array(
-			'notBlank' => array(
-				'rule' => array('notBlank'),
-				//'message' => 'Your custom message here',
-				//'allowEmpty' => false,
-				//'required' => false,
-				//'last' => false, // Stop validation after this rule
-				//'on' => 'create', // Limit validation to 'create' or 'update' operations
-			),
-		),
-		'password' => array(
-			'notBlank' => array(
-				'rule' => array('notBlank'),
-				//'message' => 'Your custom message here',
-				//'allowEmpty' => false,
-				//'required' => false,
-				//'last' => false, // Stop validation after this rule
-				//'on' => 'create', // Limit validation to 'create' or 'update' operations
-			),
-		),
-		'group_id' => array(
-			'numeric' => array(
-				'rule' => array('numeric'),
-				//'message' => 'Your custom message here',
-				//'allowEmpty' => false,
-				//'required' => false,
-				//'last' => false, // Stop validation after this rule
-				//'on' => 'create', // Limit validation to 'create' or 'update' operations
-			),
-		),
-	);
+    /**
+     * Validation rules
+     *
+     * @var array
+     */
+    public $validate = [
+        'username' => [
+            'required' => [
+                'rule' => 'notBlank',
+                'message' => 'A username is required',
+            ],
+        ],
+        'password' => [
+            'required' => [
+                'rule' => 'notBlank',
+                'message' => 'A password is required',
+            ],
+        ],
+        'role' => [
+            'valid' => [
+                'rule' => ['inList', ['admin', 'photographer']],
+                'message' => 'Please enter a valid role',
+                'allowEmpty' => false,
+            ],
+        ],
+    ];
 
-	// The Associations below have been created with all possible keys, those that are not needed can be removed
+    // The Associations below have been created with all possible keys, those that are not needed can be removed
 
-/**
- * belongsTo associations
- *
- * @var array
- */
-	public $belongsTo = array(
-		'Group' => array(
-			'className' => 'Group',
-			'foreignKey' => 'group_id',
-			'conditions' => '',
-			'fields' => '',
-			'order' => ''
-		)
-	);
+    /**
+     * hasMany associations
+     *
+     * @var array
+     */
+    public $hasMany = [
+        'Post' => [
+            'className' => 'Post',
+            'foreignKey' => 'user_id',
+            'dependent' => false,
+            'conditions' => '',
+            'fields' => '',
+            'order' => '',
+            'limit' => '',
+            'offset' => '',
+            'exclusive' => '',
+            'finderQuery' => '',
+            'counterQuery' => '',
+        ],
+    ];
 
-/**
- * hasMany associations
- *
- * @var array
- */
-	public $hasMany = array(
-		'Equipment' => array(
-			'className' => 'Equipment',
-			'foreignKey' => 'user_id',
-			'dependent' => false,
-			'conditions' => '',
-			'fields' => '',
-			'order' => '',
-			'limit' => '',
-			'offset' => '',
-			'exclusive' => '',
-			'finderQuery' => '',
-			'counterQuery' => ''
-		)
-	);
+    public static function isAdmin(string $role): bool
+    {
+        return $role === self::ROLE_ADMIN;
+    }
 
+    public function beforeSave($options = [])
+    {
+        if (isset($this->data[$this->alias]['password'])) {
+            $passwordHasher = new BlowfishPasswordHasher();
+            $this->data[$this->alias]['password'] = $passwordHasher->hash(
+                $this->data[$this->alias]['password']
+            );
+        }
+        return true;
+    }
 }

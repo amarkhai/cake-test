@@ -12,8 +12,7 @@ class EquipmentTest extends CakeTestCase {
  * @var array
  */
 	public $fixtures = array(
-		'app.equipment',
-		'app.user'
+		'app.equipment'
 	);
 
 /**

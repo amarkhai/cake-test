@@ -13,8 +13,7 @@ class UserTest extends CakeTestCase {
  */
 	public $fixtures = array(
 		'app.user',
-		'app.group',
-		'app.equipment'
+		'app.post'
 	);
 
 /**

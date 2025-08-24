@@ -13,8 +13,7 @@ class UsersControllerTest extends ControllerTestCase {
  */
 	public $fixtures = array(
 		'app.user',
-		'app.group',
-		'app.equipment'
+		'app.post'
 	);
 
 /**
